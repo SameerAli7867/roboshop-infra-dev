@@ -6,27 +6,6 @@ module "mongodb" {
     sg_description = "for mongodb"
     vpc_id = local.vpc_id
 }
-
-module "backend_alb" {
-    #source = "../../terraform-aws-securitygroup"
-    source      = "git::https://github.com/SameerAli7867/terraform-aws-securitygroup.git?ref=main"
-    project = var.project
-    environment = var.environment
-
-    sg_name = "backend-alb"
-    sg_description = "for backend alb"
-    vpc_id = local.vpc_id
-}
-module "vpn" {
-    source      = "git::https://github.com/SameerAli7867/terraform-aws-securitygroup.git?ref=main"
-    project = var.project
-    environment = var.environment
-
-    sg_name = "vpn"
-    sg_description = "for vpn"
-    vpc_id = local.vpc_id
-}
-
 module "redis" {
     source      = "git::https://github.com/SameerAli7867/terraform-aws-securitygroup.git?ref=main"
     project = var.project
@@ -116,6 +95,8 @@ module "backend_alb" {
     vpc_id = local.vpc_id
 }
 
+
+
 module "frontend" {
     source   = "git::https://github.com/SameerAli7867/terraform-aws-securitygroup.git?ref=main"
     project = var.project
@@ -144,6 +125,16 @@ module "bastion" {
   sg_description = var.bastion_sg_description
   vpc_id         = local.vpc_id
 }
+module "vpn" {
+    source      = "git::https://github.com/SameerAli7867/terraform-aws-securitygroup.git?ref=main"
+    project = var.project
+    environment = var.environment
+
+    sg_name = "vpn"
+    sg_description = "for vpn"
+    vpc_id = local.vpc_id
+}
+
 
  /*  MONGODB Security group rule */
 resource "aws_security_group_rule" "mongodb_vpn" {
